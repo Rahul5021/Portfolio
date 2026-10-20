@@ -173,7 +173,8 @@
         <p>For questions about revenue or orders, I didn't want an LLM estimating numbers from general knowledge or
           relying on a handful of retrieved documents. The backend provides specific analytics tools such as
           <code>get_category_revenue</code>, <code>get_order_status_summary</code>, and
-          <code>get_revenue_summary</code>.</p>
+          <code>get_revenue_summary</code>.
+        </p>
         <p>When a question requires a supported metric, Gemini can request a function call, <strong>my Python code
             executes it</strong>, and DuckDB returns the calculated result. Google's official documentation
           distinguishes a model's request for a custom tool from the application's execution of that tool; the model is
@@ -216,7 +217,8 @@ candidate_count = max(top_k * 5, 50)</code></pre>
         </p>
         <p>The selected reviews, along with their rating and similarity information, are available through an expandable
           <strong>Retrieved Sources</strong> panel in Streamlit. A reader can therefore inspect what supported the
-          response instead of accepting a polished answer on trust.</p>
+          response instead of accepting a polished answer on trust.
+        </p>
         <figure>
           <img src="assets/ecommerce-sql.png"
             alt="Streamlit assistant answering a shipping question using order-status metrics" loading="lazy"
@@ -323,7 +325,8 @@ candidate_count = max(top_k * 5, 50)</code></pre>
         </ul>
         <p>As I continue my MSc in Artificial Intelligence and Data Science, this project has reinforced something I
           want to carry into future ML and AI work: building an application that can produce an answer is only the
-          beginning. The harder question is how to verify what supports it.</p>
+          beginning. The harder question is how to verify what supports it. I look at the business side of that question
+          in <a href="data-quality-ai-value.html">From Data Quality to AI Value</a>.</p>
 
         <h2 id="next">Where I would take it next</h2>
         <p>My next steps would focus on evaluation rather than adding more features. I'd build an annotated test set
@@ -375,7 +378,8 @@ candidate_count = max(top_k * 5, 50)</code></pre>
               Knowledge-Intensive NLP Tasks</em>. Advances in Neural Information Processing Systems 33 (NeurIPS 2020).
             <a href="https://proceedings.neurips.cc/paper/2020/hash/6b493230205f780e1bc26945df7481e5-Abstract.html"
               target="_blank" rel="noopener noreferrer">Read published paper</a>.<span class="source-type">Peer-reviewed
-              conference paper · Retrieval-based external context for generation</span></li>
+              conference paper · Retrieval-based external context for generation</span>
+          </li>
           <li id="ref-5"><strong>Reimers, N., &amp; Gurevych, I. (2019).</strong> <em>Sentence-BERT: Sentence Embeddings
               using Siamese BERT-Networks</em>. EMNLP-IJCNLP 2019, pp. 3982–3992. DOI: <a
               href="https://doi.org/10.18653/v1/D19-1410" target="_blank"
@@ -395,7 +399,8 @@ candidate_count = max(top_k * 5, 50)</code></pre>
               Long Contexts</em>. Transactions of the Association for Computational Linguistics, 12, pp. 157–173. DOI:
             <a href="https://doi.org/10.1162/tacl_a_00638" target="_blank"
               rel="noopener noreferrer">10.1162/tacl_a_00638</a>.<span class="source-type">Peer-reviewed journal article
-              · Relevant-context position can affect model performance in studied tasks</span></li>
+              · Relevant-context position can affect model performance in studied tasks</span>
+          </li>
           <li id="ref-9"><strong>Es, S., James, J., Espinosa Anke, L., &amp; Schockaert, S. (2024).</strong> <em>RAGAs:
               Automated Evaluation of Retrieval Augmented Generation</em>. EACL 2024 System Demonstrations, pp. 150–158.
             DOI: <a href="https://doi.org/10.18653/v1/2024.eacl-demo.16" target="_blank"

@@ -719,3 +719,226 @@ tr:last-child td {
         grid-template-columns: 1fr;
     }
 }
+
+/* ==========================================================
+   Research articles with interactive exercises
+   ========================================================== */
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 8px;
+    z-index: 20;
+}
+
+.skip-link:focus {
+    left: 16px;
+}
+
+.article-body section {
+    margin-top: 3rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--line);
+}
+
+.article-body section>h2 {
+    margin-top: 0;
+}
+
+.article-body .section-label {
+    font-family: var(--sans);
+    font-size: .85rem;
+    font-weight: 600;
+    color: var(--muted);
+    margin: 0 0 .4rem;
+    text-align: left;
+}
+
+.article-body .small-note {
+    text-align: left;
+    hyphens: manual;
+}
+
+.article-body a[href^="#ref-"] {
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.article-body :is(.research-panel, .note, .exercise, .reference) p {
+    text-align: left;
+    hyphens: manual;
+}
+
+/* References */
+.reference {
+    font-size: .95rem;
+    line-height: 1.65;
+    padding: 0 0 1.1rem;
+    margin: 0 0 1.1rem;
+    border-bottom: 1px solid var(--line);
+    scroll-margin-top: 24px;
+    overflow-wrap: anywhere;
+}
+
+.article-body .reference p {
+    margin: 0 0 .3rem;
+}
+
+.reference .ref-source a {
+    font-weight: 600;
+}
+
+.article-body .reference .ref-evidence {
+    font-family: var(--sans);
+    font-size: .85rem;
+    color: var(--muted);
+}
+
+/* Exercises and calculator */
+.exercise {
+    font-family: var(--sans);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 1.5rem 1.7rem;
+    margin: 2rem 0;
+}
+
+.article-body .exercise h3 {
+    margin: 0 0 .5rem;
+    font-size: 1.15rem;
+}
+
+.article-body .exercise p {
+    font-size: .97rem;
+    line-height: 1.65;
+    color: var(--muted);
+    margin: 0 0 1rem;
+}
+
+.exercise details {
+    border-top: 1px solid var(--line);
+    padding: .8rem 0;
+}
+
+.exercise details.formulas {
+    margin-top: 1.2rem;
+}
+
+.exercise summary {
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+}
+
+.article-body .exercise details p {
+    margin: .7rem 0 0;
+}
+
+.exercise hr {
+    border: 0;
+    border-top: 1px solid var(--line);
+    margin: 1.4rem 0;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.field-label {
+    display: block;
+    font-size: .9rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.control {
+    width: 100%;
+    padding: 8px 10px;
+    font: inherit;
+    font-size: .95rem;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid #c9cdd3;
+    border-radius: 8px;
+}
+
+.control:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+}
+
+.check {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: .97rem;
+}
+
+.check input {
+    margin-top: .3rem;
+}
+
+.value {
+    font-weight: 700;
+    color: var(--ink);
+}
+
+button.btn {
+    font-family: inherit;
+    line-height: 1.4;
+    cursor: pointer;
+}
+
+.exercise .btn {
+    margin-top: 1.1rem;
+}
+
+.exercise #data-result,
+.exercise #calc-results {
+    margin-top: 1rem;
+}
+
+.article-body .exercise .result-note {
+    color: var(--ink);
+    background: #f8f9fa;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: .8rem 1rem;
+    margin: .6rem 0 0;
+}
+
+.result-list {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    margin: 0;
+    font-size: .95rem;
+}
+
+.result-list dt,
+.result-list dd {
+    margin: 0;
+    padding: .6rem 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.result-list dt {
+    padding-right: 1rem;
+    color: var(--muted);
+}
+
+.result-list dd {
+    text-align: right;
+    font-weight: 600;
+}
+
+@media (max-width: 640px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .exercise {
+        padding: 1.2rem;
+    }
+}

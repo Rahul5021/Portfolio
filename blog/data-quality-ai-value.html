@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Quality and AI ROI: UK Evidence | Rahul Agrawal</title>
+    <meta name="description"
+        content="A critical review of UK evidence on AI adoption, data quality and ROI, with a worked example, an interactive ROI calculator and nine primary sources.">
+    <meta name="author" content="Rahul Agrawal">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://rahulagrawal.com.np/blog/data-quality-ai-value.html">
+    <link rel="icon" href="../assets/favicon.ico" type="image/x-icon">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Rahul Agrawal">
+    <meta property="og:locale" content="en_GB">
+    <meta property="og:title" content="From Data Quality to AI Value: What the Evidence Shows for UK Businesses">
+    <meta property="og:description" content="UK evidence, practical evaluation and an interactive AI ROI calculator.">
+    <meta property="og:url" content="https://rahulagrawal.com.np/blog/data-quality-ai-value.html">
+    <meta property="article:published_time" content="2026-10-17">
+    <meta property="article:author" content="Rahul Agrawal">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="From Data Quality to AI Value">
+    <meta name="twitter:description" content="UK evidence, practical evaluation and an interactive AI ROI calculator.">
+    <link rel="stylesheet" href="styles/style.css">
+    <script
+        type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "From Data Quality to AI Value: What the Evidence Shows for UK Businesses", "description": "A critical review of UK AI adoption evidence, data quality and business value, with interactive exercises and a transparent ROI calculator.", "url": "https://rahulagrawal.com.np/blog/data-quality-ai-value.html", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://rahulagrawal.com.np/blog/data-quality-ai-value.html"}, "datePublished": "2026-10-17", "dateModified": "2026-10-17", "inLanguage": "en-GB", "isAccessibleForFree": true, "author": {"@type": "Person", "name": "Rahul Agrawal", "url": "https://rahulagrawal.com.np/"}, "publisher": {"@type": "Person", "name": "Rahul Agrawal", "url": "https://rahulagrawal.com.np/"}, "keywords": "AI data quality, AI ROI, UK AI adoption, data quality framework, business value of AI, data validation", "articleSection": "Applied AI"}</script>
+</head>
+
+<body>
+    <a class="skip-link btn btn-primary" href="#article">Skip to article</a>
+
+    <header class="site-header">
+        <div class="wrap">
+            <a class="brand" href="../index.html">Rahul Agrawal</a>
+            <nav class="site-nav" aria-label="Main">
+                <a href="../index.html">Portfolio</a>
+                <a href="index.html" aria-current="page">Writing</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <article id="article">
+            <header class="article-head prose">
+                <a href="index.html" class="back">&larr; All articles</a>
+                <p class="kind">Research-led essay · UK business &amp; applied AI</p>
+                <h1 class="article-title">From Data Quality to AI Value</h1>
+                <p class="article-subtitle">What the evidence shows for UK businesses</p>
+                <div class="byline">
+                    <span><strong>Rahul Agrawal</strong> · MSc AI &amp; Data Science, St Mary’s University,
+                        Twickenham</span>
+                    <span><time datetime="2026-10-17">17 October 2026</time> · Interactive web edition</span>
+                </div>
+            </header>
+
+            <div class="prose article-body lede">
+                <p>An AI system can produce an answer in seconds and still leave a business with more work. Someone must
+                    locate the source, resolve a conflicting record, correct the response and decide whether it is safe
+                    to use. The visible output is fast; the completed process may not be.</p>
+                <p>That distinction is the starting point for a serious discussion of AI return on investment. Data
+                    quality can influence the information a model learns from or receives at the moment of use. Its
+                    business importance, however, depends on the task, the failure it creates and the cost of managing
+                    that failure.</p>
+                <aside class="research-panel">
+                    <h3>Central finding</h3>
+                    <p>The reviewed evidence supports data quality as an important condition for reliable AI. It does
+                        not establish that data quality is the largest barrier for every UK business, or supply a
+                        universal conversion from cleaner data to higher financial returns.</p>
+                </aside>
+                <p>This article brings together UK adoption evidence, peer-reviewed research and documented engineering
+                    experience. It separates three questions often compressed into one headline: why organisations adopt
+                    AI, whether a system works reliably, and whether the resulting workflow creates economic value.</p>
+                <p>Its practical contribution is a proposed measurement framework: connect a specific data defect to a
+                    system failure, a task outcome and a business consequence. A worked example then shows how to
+                    estimate the break-even improvement before committing to a data-quality intervention.</p>
+                <p class="small-note"><b>Scope.</b> This is a selective critical review and practitioner synthesis, not
+                    a systematic review or an empirical study. The financial example is illustrative. The proposed
+                    framework has not been independently validated. Research method and limitations appear below,
+                    followed by the references.</p>
+            </div>
+
+            <div class="prose">
+                <nav class="contents" aria-labelledby="contents-title">
+                    <h2 id="contents-title">In this article</h2>
+                    <ol>
+                        <li><a href="#section-1">Three questions, three different measures</a></li>
+                        <li><a href="#section-2">How data problems reach the workflow</a></li>
+                        <li><a href="#section-3">Trace a defect to a business outcome</a></li>
+                        <li><a href="#section-4">A valid record can still be wrong</a></li>
+                        <li><a href="#section-5">Calculate the improvement you need</a></li>
+                        <li><a href="#section-6">Test the causal link, not just the dashboard</a></li>
+                        <li><a href="#section-7">What this review can support</a></li>
+                        <li><a href="#section-8">UK evidence and data-quality research</a></li>
+                        <li><a href="#section-9">Systems, documentation and productivity</a></li>
+                    </ol>
+                </nav>
+            </div>
+
+            <div class="prose article-body">
+                <section id="section-1">
+                    <p class="section-label">01 / UK evidence</p>
+                    <h2>Three questions, three different measures</h2>
+                    <p>DSIT’s <i>AI Adoption Research</i>, updated in 2026, reports 3,500 interviews conducted from
+                        February to May 2025. It targeted private-sector businesses with at least five employees in
+                        selected sectors and weighted results by size and sector. Sixteen per cent used AI; lack of
+                        identified need and limited skills were the most common adoption barriers. Among 700 adopter
+                        respondents, 75% reported improved workforce productivity, but 77% reported no revenue change
+                        since adoption. These are self-reports, not audited causal estimates; the survey also does not
+                        capture shadow AI. <a href="#ref-1" aria-label="Reference 1">[1]</a>, executive summary;
+                        methodology; Figures 24-25</p>
+                    <p>The Bank of England/FCA’s 2024 survey received 118 financial-services responses; 75% reported
+                        using AI. Four of the five leading perceived current risks concerned data: privacy and
+                        protection, quality, security, and bias and representativeness. This is evidence of
+                        sector-specific concern, not proof that data quality causes a particular share of failed
+                        projects. <a href="#ref-2" aria-label="Reference 2">[2]</a>, key findings; sections 1.2 and 4.2
+                    </p>
+                    <div class="table-wrap">
+                        <table class="article-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Measure</th>
+                                    <th scope="col">What it answers</th>
+                                    <th scope="col">What it does not establish</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>AI adoption</td>
+                                    <td>Is a defined technology in use?</td>
+                                    <td>Its depth of integration, reliability or profitability.</td>
+                                </tr>
+                                <tr>
+                                    <td>Task productivity</td>
+                                    <td>How much accepted work is completed per unit of input?</td>
+                                    <td>Whether released time becomes a cash saving.</td>
+                                </tr>
+                                <tr>
+                                    <td>Return on investment</td>
+                                    <td>Do attributable benefits exceed costs over a stated period?</td>
+                                    <td>Which component caused an improvement without a comparison.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>The two adoption percentages should not be plotted as a time trend or treated as directly
+                        comparable estimates. Their populations, survey designs and dates differ. Neither supplies a
+                        current adoption rate for every UK organisation.</p>
+                    <h3>An “ROI gap” needs a definition</h3>
+                    <p>Unchanged revenue is not equivalent to no return. A business can reduce costs, improve service or
+                        release capacity without increasing sales. Equally, employees reporting faster work does not
+                        establish profitability once licences, integration, review and maintenance are included. A
+                        defensible article must specify which outcome is missing before calling the difference an ROI
+                        gap.</p>
+                    <p>This changes the diagnosis. An organisation with no worthwhile use case needs a different
+                        response from one whose promising workflow fails because the underlying records disagree.
+                        Cleaning data before deciding what decision it must support risks improving the wrong asset.</p>
+                    <aside class="exercise">
+                        <div>
+                            <h3>Inspect the evidence</h3>
+                            <p>These figures describe different populations and outcomes. Open each record before
+                                comparing them.</p>
+                            <details>
+                                <summary>16% adoption — DSIT, 2025 fieldwork</summary>
+                                <p>3,500 interviews; private-sector businesses with at least five employees in selected
+                                    sectors. Weighted by size and sector. Self-reported use of at least one AI
+                                    technology; does not measure profitability or shadow AI. Source <a href="#ref-1"
+                                        aria-label="Reference 1">[1]</a>.</p>
+                            </details>
+                            <details>
+                                <summary>75% adoption — financial services, 2024</summary>
+                                <p>118 respondents to the Bank of England/FCA survey. Sector-specific use of AI; not a
+                                    UK-wide estimate and not directly comparable with the DSIT population. Source <a
+                                        href="#ref-2" aria-label="Reference 2">[2]</a>.</p>
+                            </details>
+                            <details>
+                                <summary>15% productivity gain — published field study, 2025</summary>
+                                <p>5,172 customer-support agents in a particular rollout. Outcome: issues resolved per
+                                    hour, with heterogeneous effects. Not a UK-wide estimate or the causal effect of
+                                    data cleaning. Source <a href="#ref-9" aria-label="Reference 9">[9]</a>.</p>
+                            </details>
+                        </div>
+                    </aside>
+                </section>
+                <section id="section-2">
+                    <p class="section-label">02 / Research findings</p>
+                    <h2>How data problems reach the workflow</h2>
+                    <p>Several research traditions explain why data deserves attention. They offer different kinds of
+                        evidence, and should not be treated as interchangeable proof of financial impact.</p>
+                    <h3>Organisational mechanisms</h3>
+                    <p>Sambasivan and colleagues interviewed 53 AI practitioners working in India, the United States,
+                        and East and West African countries. Their CHI study describes “data cascades”: accumulating
+                        downstream problems associated with neglected data practices. It highlights incentives and
+                        coordination as well as technical issues. The qualitative design illuminates mechanisms; its
+                        sample cannot establish their prevalence in UK enterprises. <a href="#ref-4"
+                            aria-label="Reference 4">[4]</a>, sections 3 to 4</p>
+                    <h3>Documented production experience</h3>
+                    <p>Breck and colleagues describe a data-validation system deployed within Google’s TFX platform.
+                        Their production examples include detecting data errors, improving model quality and reducing
+                        debugging effort. One example explains how a serving-system bug can introduce a technically
+                        valid but erroneous feature value that later enters training data. This is concrete evidence of
+                        a failure pathway and an engineering response, not a transferable estimate of UK business ROI.
+                        <a href="#ref-5" aria-label="Reference 5">[5]</a>, introduction; production experience
+                    </p>
+                    <h3>System-level maintenance</h3>
+                    <p>Sculley and colleagues identify data dependencies, feedback loops and changing external
+                        conditions as sources of technical debt in machine-learning systems. Their engineering analysis
+                        supports considering costs beyond initial model development. It does not quantify an
+                        economy-wide return from data cleaning. <a href="#ref-6" aria-label="Reference 6">[6]</a>,
+                        sections 3 to 4 and 9</p>
+                    <h3>The model remains part of the problem</h3>
+                    <p>Liu and colleagues found that the position of relevant information affected performance on
+                        long-context question-answering and retrieval tasks in the models they tested. Correct
+                        information being present was not sufficient for reliable use. This 2024 study motivates
+                        context-sensitive evaluation; it should not be read as a benchmark of every model available in
+                        2026. <a href="#ref-7" aria-label="Reference 7">[7]</a>, abstract; experiments</p>
+                    <aside class="research-panel">
+                        <h3>What the evidence supports</h3>
+                        <p>There are credible mechanisms connecting data defects to operational failure, and documented
+                            benefits from validation. The selected studies do not establish an average financial effect
+                            of a defined data-quality intervention across UK firms.</p>
+                    </aside>
+                    <p>The resulting practical inference is to diagnose before prescribing. A missing field, irrelevant
+                        retrieved passage and incorrect model inference may produce the same wrong answer, but they
+                        demand different fixes. A cleaner database cannot by itself guarantee that the model follows the
+                        right evidence.</p>
+                </section>
+                <section id="section-3">
+                    <p class="section-label">03 / Proposed framework</p>
+                    <h2>Trace a defect to a business outcome</h2>
+                    <p>The Government Data Quality Framework defines quality through fitness for purpose and identifies
+                        completeness, uniqueness, consistency, timeliness, validity and accuracy. It emphasises ongoing
+                        management rather than one-off cleaning. <a href="#ref-3" aria-label="Reference 3">[3]</a>, data
+                        quality dimensions; principles Those dimensions help describe a defect; the next step is to
+                        specify why it matters for the task.</p>
+                    <p>The table below is a proposed practitioner framework, developed for this article. Each row is a
+                        hypothetical causal pathway to test, not an observed effect or a validated prediction. The same
+                        defect may have no measurable consequence in another workflow.</p>
+                    <div class="table-wrap">
+                        <table class="article-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Data defect</th>
+                                    <th scope="col">Possible system failure</th>
+                                    <th scope="col">Outcome to measure</th>
+                                    <th scope="col">Business consequence</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Outdated policy in a support index</td>
+                                    <td>Retrieves a superseded rule</td>
+                                    <td>Wrong-policy replies per eligible case</td>
+                                    <td>Correction time; reopened cases</td>
+                                </tr>
+                                <tr>
+                                    <td>Duplicate customer identity</td>
+                                    <td>Joins the wrong history</td>
+                                    <td>Incorrect account matches</td>
+                                    <td>Investigation effort; service delay</td>
+                                </tr>
+                                <tr>
+                                    <td>Missing input concentrated in one case group</td>
+                                    <td>Unreliable predictions for that group</td>
+                                    <td>Group-specific error and referral rates</td>
+                                    <td>Unequal service; extra review</td>
+                                </tr>
+                                <tr>
+                                    <td>Wrong label in a training set</td>
+                                    <td>Learns an incorrect relationship</td>
+                                    <td>Errors on independently labelled cases</td>
+                                    <td>Rework; missed opportunities</td>
+                                </tr>
+                                <tr>
+                                    <td>Inconsistent units between systems</td>
+                                    <td>Interprets a value at the wrong scale</td>
+                                    <td>Unit-related failures on replay tests</td>
+                                    <td>Operational disruption</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>Start with one consequential pathway. Define the affected population, an authoritative source,
+                        the expected failure and an accountable owner. Then record a baseline. A check that reduces
+                        duplicate rows is not yet evidence that it reduces incorrect matches: the second relationship
+                        needs its own test.</p>
+                    <h3>Do not compress away the important failure</h3>
+                    <p>An overall quality percentage can be misleading. A thousand missing optional fields may matter
+                        less than one wrong field used in an important decision. Report rule-level results and
+                        task-level consequences together. Thresholds should reflect the use case, not a universal target
+                        such as “95% clean”.</p>
+                    <p>Documentation makes this test easier to interpret. Gebru and colleagues propose datasheets
+                        describing a dataset’s purpose, composition, collection and recommended uses. <a href="#ref-8"
+                            aria-label="Reference 8">[8]</a> Applied here, a short record should explain where the data
+                        came from, what one row represents, its known exclusions and who maintains it. Documentation
+                        supports investigation; it does not certify correctness.</p>
+                    <p>For generative systems, distinguish training data from the documents retrieved at use time.
+                        Updating a knowledge source and retraining a model are different interventions. For predictive
+                        systems, check whether training inputs match the information actually available when a decision
+                        must be made.</p>
+                </section>
+                <section id="section-4">
+                    <p class="section-label">04 / Worked example</p>
+                    <h2>A valid record can still be wrong</h2>
+                    <p>Consider a fictional service business using AI to draft account replies. It must retrieve the
+                        current contract before answering a question about an account. The miniature dataset below is
+                        synthetic and deliberately incomplete; it is a reasoning exercise, not evidence from a
+                        deployment.</p>
+                    <div class="table-wrap">
+                        <table class="article-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Account</th>
+                                    <th scope="col">Plan</th>
+                                    <th scope="col">Contract start</th>
+                                    <th scope="col">Last verified</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>C101</td>
+                                    <td>Standard</td>
+                                    <td>2026-09-01</td>
+                                    <td>2026-10-16</td>
+                                </tr>
+                                <tr>
+                                    <td>C101</td>
+                                    <td>Standard</td>
+                                    <td>2026-09-01</td>
+                                    <td>2026-10-16</td>
+                                </tr>
+                                <tr>
+                                    <td>C102</td>
+                                    <td>Premium</td>
+                                    <td>Missing</td>
+                                    <td>2026-10-16</td>
+                                </tr>
+                                <tr>
+                                    <td>C103</td>
+                                    <td>premium</td>
+                                    <td>2026-02-30</td>
+                                    <td>2026-10-16</td>
+                                </tr>
+                                <tr>
+                                    <td>C104</td>
+                                    <td>Standard</td>
+                                    <td>2025-01-10</td>
+                                    <td>2025-02-01</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <h3>Inspect before correcting</h3>
+                    <p>C101 is a duplicate candidate if the table is intended to hold one current row per account. If it
+                        is an event log, repeated account identifiers may be legitimate. C102 cannot support a task
+                        requiring its contract start date. C103 contains an impossible date; its plan spelling may be
+                        normalised only after confirming the allowed categories. C104 needs a freshness check, but an
+                        old verification timestamp does not prove its contract is wrong.</p>
+                    <p>No row passes an accuracy test merely because its fields look plausible. A real date may refer to
+                        the wrong agreement. A complete customer record may belong to the wrong person. Some checks
+                        require comparison with an authoritative source and a reviewer’s judgement.</p>
+                    <h3>Give validation a consequence</h3>
+                    <p>A practical SQL or Python pipeline could check required fields, parse dates, validate category
+                        values and find repeated business keys. It should return record identifiers, failed rules and
+                        reasons. Missing contract information could route a case to review; a harmless spelling
+                        variation could be normalised through an approved mapping.</p>
+                    <p>Keep the original values and a transformation log. Do not fill a missing date with a convenient
+                        guess or silently delete every repeated identifier. If the problem originates in a source-system
+                        export, fixing only a downstream copy leaves the defect ready to return in the next batch.</p>
+                    <aside class="exercise">
+                        <div>
+                            <h3>Inspect, then decide</h3>
+                            <p>For this exercise only, assume one current row per account and a task requiring a
+                                verified contract date. Choose a response, then reveal the reasoning.</p>
+                            <div class="form-grid">
+                                <div class="field"><label class="field-label" for="duplicate">C101: repeated
+                                        record</label><select class="control" id="duplicate">
+                                        <option value="">Choose a response</option>
+                                        <option value="accept">Accept unchanged</option>
+                                        <option value="normalise">Automatically correct</option>
+                                        <option value="review">Flag for review</option>
+                                    </select></div>
+                                <div class="field"><label class="field-label" for="missing">C102: missing contract
+                                        date</label><select class="control" id="missing">
+                                        <option value="">Choose a response</option>
+                                        <option value="accept">Accept unchanged</option>
+                                        <option value="normalise">Automatically correct</option>
+                                        <option value="review">Flag for review</option>
+                                    </select></div>
+                                <div class="field"><label class="field-label" for="invalid">C103: impossible
+                                        date</label><select class="control" id="invalid">
+                                        <option value="">Choose a response</option>
+                                        <option value="accept">Accept unchanged</option>
+                                        <option value="normalise">Automatically correct</option>
+                                        <option value="review">Flag for review</option>
+                                    </select></div>
+                                <div class="field"><label class="field-label" for="stale">C104: old verification
+                                        date</label><select class="control" id="stale">
+                                        <option value="">Choose a response</option>
+                                        <option value="accept">Accept unchanged</option>
+                                        <option value="normalise">Automatically correct</option>
+                                        <option value="review">Flag for review</option>
+                                    </select></div>
+                            </div><button class="btn btn-primary" id="reveal" type="button">Reveal reasoning</button>
+                            <div id="data-result" aria-live="polite"></div>
+                            <hr><label class="check"><input id="normalise" type="checkbox"><span>Apply approved plan
+                                    mapping: premium → Premium</span></label>
+                            <p>C103 plan: <output id="plan-value" class="value">premium</output>. Its invalid contract
+                                date remains unresolved.</p>
+                        </div>
+                    </aside>
+                    <p>A useful outcome is therefore not simply “five rows became four”. It is that the assistant has
+                        fewer opportunities to issue an unsupported account-specific answer, while the team can inspect
+                        the cases it could not safely complete. Whether that improves cost or service must still be
+                        measured.</p>
+                </section>
+                <section id="section-5">
+                    <p class="section-label">05 / Transparent economics</p>
+                    <h2>Calculate the improvement you need</h2>
+                    <p>A business case should expose its assumptions. The scenario below values labour capacity in a
+                        fictional support workflow. It does not estimate what UK businesses typically save, and it
+                        assumes all cases are ultimately resolved to the same accepted standard.</p>
+                    <p>Monthly volume is 10,000 tasks. The existing process takes six minutes per task at a loaded
+                        labour cost of £24 an hour. The assisted process requires two minutes of routine review for
+                        every task, plus ten additional minutes for each failed task. Model and platform costs are
+                        £4,000 a month. Failure rates are independent assumptions.</p>
+                    <div class="table-wrap">
+                        <table class="article-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Monthly measure</th>
+                                    <th scope="col">15% fail</th>
+                                    <th scope="col">10% fail</th>
+                                    <th scope="col">5% fail</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Baseline labour value</td>
+                                    <td>£24,000</td>
+                                    <td>£24,000</td>
+                                    <td>£24,000</td>
+                                </tr>
+                                <tr>
+                                    <td>Routine review value</td>
+                                    <td>£8,000</td>
+                                    <td>£8,000</td>
+                                    <td>£8,000</td>
+                                </tr>
+                                <tr>
+                                    <td>Additional correction value</td>
+                                    <td>£6,000</td>
+                                    <td>£4,000</td>
+                                    <td>£2,000</td>
+                                </tr>
+                                <tr>
+                                    <td>Model/platform cost</td>
+                                    <td>£4,000</td>
+                                    <td>£4,000</td>
+                                    <td>£4,000</td>
+                                </tr>
+                                <tr>
+                                    <td>Net operating capacity benefit</td>
+                                    <td>£6,000</td>
+                                    <td>£8,000</td>
+                                    <td>£10,000</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p><b>Calculation.</b> Let N be monthly tasks, w the hourly labour cost, t_base baseline minutes,
+                        t_review review minutes, t_fix extra correction minutes, f the failure fraction, and C monthly
+                        platform costs. Estimated monthly benefit is:<br /><b>B = N × (w / 60) × (t_base − t_review − f
+                            × t_fix) − C.</b></p>
+                    <p>Now assess only the incremental data intervention. Assume it costs £12,000 upfront and £1,000
+                        each month to maintain. If failures fall from 15% to 5%, correction capacity worth £4,000 is
+                        released monthly. After maintenance, the incremental benefit is £3,000 a month; simple payback
+                        is four months.</p>
+                    <p>Across twelve months, gross incremental benefit is £48,000 and intervention cost is £24,000.
+                        Simple first-year ROI is (£48,000 − £24,000) / £24,000 = 100%. This excludes discounting,
+                        ramp-up and taxes. It is scenario arithmetic, not a forecast or observed causal effect.</p>
+                    <aside class="research-panel">
+                        <h3>Break-even question</h3>
+                        <p>Each one-percentage-point reduction in failures releases £400 of monthly capacity under these
+                            assumptions. Recovering £12,000 upfront plus £12,000 maintenance within one year requires an
+                            average reduction of five percentage points. A fall from 15% to 10% just breaks even over
+                            that year.</p>
+                    </aside>
+                    <p class="small-note">Capacity value becomes a cash saving only if expenditure is actually avoided
+                        or reduced. Add training, integration, residual mistakes and transition costs where relevant. Do
+                        not count the same released time as both a labour saving and a separate productivity benefit. If
+                        success rates differ, compare cost per accepted task and report unresolved cases explicitly.</p>
+                </section>
+                <section id="section-6">
+                    <p class="section-label">06 / Evaluation</p>
+                    <h2>Test the causal link, not just the dashboard</h2>
+                    <p>The strongest business evidence measures work completed in context. Brynjolfsson, Li and Raymond
+                        studied a staggered rollout of an AI assistant involving 5,172 customer-support agents. Their
+                        published study reports a 15% average increase in issues resolved per hour, with substantial
+                        differences across workers. Less experienced workers benefited more; some quality measures
+                        declined among highly experienced workers. <a href="#ref-9" aria-label="Reference 9">[9]</a>
+                        This is evidence about a particular AI-assisted workflow, not the effect of a data-cleaning
+                        intervention or a UK-wide return.</p>
+                    <p>For a business considering the framework in this article, the next step is a focused evaluation.
+                        The following design is a proposal, not an experiment already conducted.</p>
+                    <h3>1. Define success and the counterfactual</h3>
+                    <p>For an account reply, success might require the correct contract, a supported answer, no
+                        unauthorised disclosure and reviewer acceptance. Compare the proposed workflow with the existing
+                        process or a simpler rules-based alternative. Keep the task mix and acceptance standard
+                        comparable; an assistant that declines difficult cases should not appear better merely because
+                        those cases disappear from its denominator.</p>
+                    <h3>2. Isolate the intervention where practical</h3>
+                    <p>Create a representative evaluation set with independently checked answers, including missing,
+                        conflicting and recently updated records. Compare the same cases before and after the data
+                        intervention while keeping the model version, prompt and retrieval settings fixed. Record
+                        repeated runs where outputs vary. Use blinded review where feasible and reserve a separate set
+                        for final evaluation.</p>
+                    <p>For a live pilot, random allocation of eligible cases or teams can strengthen attribution where
+                        operationally appropriate. If only a before-and-after comparison is feasible, document changes
+                        in staffing, demand, case difficulty and model versions. Such a comparison may reveal
+                        improvement without establishing that the data change caused it.</p>
+                    <h3>3. Measure the whole task</h3>
+                    <p>Record accepted completions, unresolved cases, error severity, review time, correction time and
+                        operating cost. Examine consequential subgroups as well as averages. Report uncertainty rather
+                        than a single overprecise effect; choose sample size based on the smallest improvement that
+                        would change the investment decision.</p>
+                    <h3>4. Decide using benefits and failure costs</h3>
+                    <p>Use the measured effect and its plausible range in the financial model. A project that looks
+                        attractive only at the most optimistic estimate needs further evidence. Stop or revise it if
+                        quality deteriorates, even when average handling time improves. Continue checking outcomes after
+                        launch because the source data and operating conditions can change.</p>
+                    <aside class="exercise">
+                        <div>
+                            <h3>Challenge the business case</h3>
+                            <p>Illustrative assumptions, not a forecast. Change the failure rates independently: no
+                                causal relationship between cleaning and performance is assumed.</p><noscript>
+                                <p class="note">Enable JavaScript for the calculator and data exercise. The complete
+                                    article, worked example and evidence details remain readable.</p>
+                            </noscript>
+                            <form id="calculator">
+                                <div class="form-grid">
+                                    <div class="field"><label for="volume" class="field-label">Monthly
+                                            tasks</label><input class="control" type="number" id="volume" value="10000"
+                                            min="1" max="1000000" step="100" required></div>
+                                    <div class="field"><label for="wage" class="field-label">Loaded hourly labour cost
+                                            (£)</label><input class="control" type="number" id="wage" value="24" min="0"
+                                            max="1000" step="1" required></div>
+                                    <div class="field"><label for="base" class="field-label">Baseline minutes per
+                                            task</label><input class="control" type="number" id="base" value="6" min="0"
+                                            max="240" step="0.5" required></div>
+                                    <div class="field"><label for="review" class="field-label">Routine review
+                                            minutes</label><input class="control" type="number" id="review" value="2"
+                                            min="0" max="240" step="0.5" required></div>
+                                    <div class="field"><label for="fix" class="field-label">Additional correction
+                                            minutes</label><input class="control" type="number" id="fix" value="10"
+                                            min="0" max="240" step="0.5" required></div>
+                                    <div class="field"><label for="before" class="field-label">Failure rate before
+                                            (%)</label><input class="control" type="number" id="before" value="15"
+                                            min="0" max="100" step="1" required></div>
+                                    <div class="field"><label for="after" class="field-label">Failure rate after
+                                            (%)</label><input class="control" type="number" id="after" value="5" min="0"
+                                            max="100" step="1" required></div>
+                                    <div class="field"><label for="platform" class="field-label">Monthly model/platform
+                                            cost (£)</label><input class="control" type="number" id="platform"
+                                            value="4000" min="0" max="1000000" step="100" required></div>
+                                    <div class="field"><label for="upfront" class="field-label">Upfront data
+                                            intervention cost (£)</label><input class="control" type="number"
+                                            id="upfront" value="12000" min="0" max="10000000" step="100" required></div>
+                                    <div class="field"><label for="maint" class="field-label">Monthly intervention
+                                            maintenance (£)</label><input class="control" type="number" id="maint"
+                                            value="1000" min="0" max="1000000" step="100" required></div>
+                                </div><button class="btn btn-outline" type="reset">Reset assumptions</button>
+                            </form>
+                            <div id="calc-results" aria-live="polite"></div>
+                            <details class="formulas">
+                                <summary>Show formulas and limitations</summary>
+                                <p>Operating benefit = N × hourly cost ÷ 60 × (baseline minutes − review minutes −
+                                    failure fraction × correction minutes) − platform costs.</p>
+                                <p>Incremental monthly benefit = N × hourly cost ÷ 60 × (failure fraction before −
+                                    after) × correction minutes − maintenance.</p>
+                                <p>First-year ROI = (12 × gross monthly improvement − upfront cost − 12 × maintenance) ÷
+                                    (upfront cost + 12 × maintenance). Payback = upfront cost ÷ incremental monthly
+                                    benefit when positive.</p>
+                                <p>First-year break-even reduction = (upfront cost ÷ 12 + maintenance) ÷ (N × hourly
+                                    cost ÷ 60 × correction minutes). The result is a fraction, displayed in percentage
+                                    points.</p>
+                                <p>Assumes constant volume, immediate sustained effects and equal final task quality.
+                                    Excludes taxes, discounting, integration and transition costs unless added to the
+                                    assumptions. Released capacity is not automatically a cash saving. Unresolved or
+                                    harmful outcomes require separate evaluation.</p>
+                            </details>
+                        </div>
+                    </aside>
+                </section>
+                <section id="section-7">
+                    <p class="section-label">07 / Interpretation & method</p>
+                    <h2>What this review can support</h2>
+                    <p>For UK businesses, the defensible conclusion is conditional. Data quality can be a binding
+                        constraint when a worthwhile AI task depends on information that is incomplete, contradictory or
+                        unsuitable. It is not a substitute for a clear use case, adequate skills, a capable model or a
+                        workflow that people can operate.</p>
+                    <p>The contribution of this article is the connection between diagnosis and investment: identify the
+                        defect, test its effect on accepted work, price the consequence and compare improvement costs.
+                        This makes a proposal falsifiable. If an intervention improves a technical check but does not
+                        improve the task, the claimed business pathway needs reconsideration.</p>
+                    <p>The remaining evidence gap is specific. The sources reviewed here do not establish the average
+                        causal financial return of a defined data-quality intervention across UK enterprises. That is a
+                        limit of this review’s evidence base, not a claim that no such research exists. Better studies
+                        would report the intervention, comparator, task outcomes, full costs and conditions under which
+                        the results hold.</p>
+                    <h3>Research method and selection</h3>
+                    <p>This selective narrative review was assembled on 17 October 2026. Searches combined UK AI
+                        adoption, barriers, data quality and business productivity terms, with targeted searches for
+                        data cascades, production validation, ML technical debt, dataset documentation and long-context
+                        evaluation. Searches used web search with GOV.UK and Bank of England filters, publisher and
+                        conference repositories, and author-hosted papers.</p>
+                    <p>Sources were selected for a clear method or identifiable engineering contribution, direct
+                        relevance and accessible primary material. The nine retained works comprise UK official evidence
+                        and guidance, peer-reviewed research, and a published engineering analysis. Publication years
+                        range from 2015 to 2026. Earlier technical work supplies mechanisms, not a claim about current
+                        model rankings.</p>
+                    <p>Unverified commercial percentages, news summaries without an inspected underlying report, and
+                        unrelated sector claims were excluded from the argument. There was no exhaustive database
+                        search, preregistered protocol, dual screening, formal risk-of-bias instrument or meta-analysis.
+                        Selection and publication bias remain possible. This is not a systematic review.</p>
+                    <h3>Transparency and use</h3>
+                    <p>No original business dataset was analysed and no company was interviewed for this article. The
+                        framework, data and financial tables are proposed or synthetic illustrations. The interactive
+                        exercises make the evidence and assumptions inspectable. References identify the source for
+                        empirical claims; interpretation and recommendations are the author’s synthesis.</p>
+                    <p class="small-note"><b>Author:</b> Rahul Agrawal is an MSc AI &amp; Data Science student at St
+                        Mary’s University, Twickenham, with experience in data analytics.<br /><b>Editorial
+                            assistance:</b> AI-assisted research, drafting and formatting were used in preparing this
+                        edition.<br /><b>Suggested citation:</b> Agrawal, R. (2026). <i>From Data Quality to AI Value:
+                            What the Evidence Shows for UK Businesses.</i> Independent research-led essay, interactive
+                        web edition, 17 October. Not peer reviewed.</p>
+                </section>
+                <section id="section-8">
+                    <p class="section-label">References / 1 of 2</p>
+                    <h2>UK evidence and data-quality research</h2>
+                    <div class="reference" id="ref-1">
+                        <p class="ref-entry"><a href="#ref-1" aria-label="Reference 1">[1]</a> Department for Science,
+                            Innovation and Technology. (2026). <i>AI Adoption Research.</i> Research conducted by IFF
+                            Research and Technopolis Group; updated 13 February 2026.</p>
+                        <p class="ref-source"><a
+                                href="https://www.gov.uk/government/publications/ai-adoption-research/ai-adoption-research"
+                                target="_blank" rel="noopener noreferrer">Open primary source</a></p>
+                        <p class="ref-evidence">Evidence used: executive summary; methodology; Figures 24-25. Fieldwork:
+                            12 February-2 May 2025. Source of the UK adoption, barriers and self-reported impact
+                            findings.</p>
+                    </div>
+                    <div class="reference" id="ref-2">
+                        <p class="ref-entry"><a href="#ref-2" aria-label="Reference 2">[2]</a> Bank of England &amp;
+                            Financial Conduct Authority. (2024). <i>Artificial intelligence in UK financial services -
+                                2024.</i></p>
+                        <p class="ref-source"><a
+                                href="https://www.bankofengland.co.uk/report/2024/artificial-intelligence-in-uk-financial-services-2024"
+                                target="_blank" rel="noopener noreferrer">Open primary source</a></p>
+                        <p class="ref-evidence">Evidence used: key findings; respondent profile (section 1.2); AI risks
+                            (section 4.2). Sample of 118 responding financial-services firms.</p>
+                    </div>
+                    <div class="reference" id="ref-3">
+                        <p class="ref-entry"><a href="#ref-3" aria-label="Reference 3">[3]</a> Government Data Quality
+                            Hub. (2020). <i>The Government Data Quality Framework.</i> UK Government.</p>
+                        <p class="ref-source"><a
+                                href="https://www.gov.uk/government/publications/the-government-data-quality-framework/the-government-data-quality-framework"
+                                target="_blank" rel="noopener noreferrer">Open primary source</a></p>
+                        <p class="ref-evidence">Evidence used: fitness for purpose; core quality dimensions; data
+                            quality principles. Guidance, not an estimate of financial benefits.</p>
+                    </div>
+                    <div class="reference" id="ref-4">
+                        <p class="ref-entry"><a href="#ref-4" aria-label="Reference 4">[4]</a> Sambasivan, N., Kapania,
+                            S., Highfill, H., Akrong, D., Paritosh, P. &amp; Aroyo, L. (2021). “Everyone wants to do the
+                            model work, not the data work”: Data Cascades in High-Stakes AI. <i>Proceedings of the CHI
+                                Conference on Human Factors in Computing Systems.</i></p>
+                        <p class="ref-source"><a href="https://doi.org/10.1145/3411764.3445518" target="_blank"
+                                rel="noopener noreferrer">DOI: 10.1145/3411764.3445518</a></p>
+                        <p class="ref-evidence">Evidence used: study methodology and findings from 53 practitioner
+                            interviews. Full text consulted through the author-hosted paper; qualitative, non-UK
+                            evidence.</p>
+                    </div>
+                    <div class="reference" id="ref-5">
+                        <p class="ref-entry"><a href="#ref-5" aria-label="Reference 5">[5]</a> Breck, E., Polyzotis, N.,
+                            Roy, S., Whang, S. E. &amp; Zinkevich, M. (2019). Data Validation for Machine Learning.
+                            <i>Proceedings of the 2nd SysML Conference.</i>
+                        </p>
+                        <p class="ref-source"><a href="https://mlsys.org/Conferences/2019/doc/2019/167.pdf"
+                                target="_blank" rel="noopener noreferrer">Open primary source</a></p>
+                        <p class="ref-evidence">Evidence used: introduction and production experience. Documents
+                            deployed validation in Google’s TFX platform; does not estimate representative enterprise
+                            ROI.</p>
+                    </div>
+                </section>
+                <section id="section-9">
+                    <p class="section-label">References / 2 of 2</p>
+                    <h2>Systems, documentation and productivity</h2>
+                    <div class="reference" id="ref-6">
+                        <p class="ref-entry"><a href="#ref-6" aria-label="Reference 6">[6]</a> Sculley, D., Holt, G.,
+                            Golovin, D., Davydov, E., Phillips, T., Ebner, D., Chaudhary, V., Young, M., Crespo, J.-F.
+                            &amp; Dennison, D. (2015). Hidden Technical Debt in Machine Learning Systems. <i>Advances in
+                                Neural Information Processing Systems, 28</i>, 2503-2511.</p>
+                        <p class="ref-source"><a
+                                href="https://proceedings.nips.cc/paper/2015/file/86df7dcfd896fcaf2674f757a2463eba-Paper.pdf"
+                                target="_blank" rel="noopener noreferrer">Open primary source</a></p>
+                        <p class="ref-evidence">Evidence used: data dependencies, feedback loops and maintenance
+                            implications. System-level engineering analysis, not a causal impact study.</p>
+                    </div>
+                    <div class="reference" id="ref-7">
+                        <p class="ref-entry"><a href="#ref-7" aria-label="Reference 7">[7]</a> Liu, N. F., Lin, K.,
+                            Hewitt, J., Paranjape, A., Bevilacqua, M., Petroni, F. &amp; Liang, P. (2024). Lost in the
+                            Middle: How Language Models Use Long Contexts. <i>Transactions of the Association for
+                                Computational Linguistics, 12</i>, 157-173.</p>
+                        <p class="ref-source"><a href="https://doi.org/10.1162/tacl_a_00638" target="_blank"
+                                rel="noopener noreferrer">DOI: 10.1162/tacl_a_00638</a></p>
+                        <p class="ref-evidence">Evidence used: controlled context-position experiments and their
+                            implications for evaluation. Findings apply to the tested models and tasks.</p>
+                    </div>
+                    <div class="reference" id="ref-8">
+                        <p class="ref-entry"><a href="#ref-8" aria-label="Reference 8">[8]</a> Gebru, T., Morgenstern,
+                            J., Vecchione, B., Vaughan, J. W., Wallach, H., Daumé III, H. &amp; Crawford, K. (2021).
+                            Datasheets for Datasets. <i>Communications of the ACM, 64</i>(12), 86-92.</p>
+                        <p class="ref-source"><a href="https://doi.org/10.1145/3458723" target="_blank"
+                                rel="noopener noreferrer">DOI: 10.1145/3458723</a></p>
+                        <p class="ref-evidence">Evidence used: proposal for structured dataset documentation.
+                            Publication record and summary consulted through Microsoft Research.</p>
+                    </div>
+                    <div class="reference" id="ref-9">
+                        <p class="ref-entry"><a href="#ref-9" aria-label="Reference 9">[9]</a> Brynjolfsson, E., Li, D.
+                            &amp; Raymond, L. (2025). Generative AI at Work. <i>The Quarterly Journal of Economics,
+                                140</i>(2), 889-942.</p>
+                        <p class="ref-source"><a href="https://doi.org/10.1093/qje/qjae044" target="_blank"
+                                rel="noopener noreferrer">DOI: 10.1093/qje/qjae044</a></p>
+                        <p class="ref-evidence">Evidence used: published study of 5,172 support agents and heterogeneous
+                            productivity effects. Author-hosted journal PDF consulted. Uses the final published 15%
+                            estimate, rather than an earlier working-paper estimate.</p>
+                    </div>
+                    <aside class="research-panel">
+                        <h3>Citation note</h3>
+                        <p>Use the original study when citing its empirical result. Cite this essay for its synthesis,
+                            proposed measurement framework or worked financial example. It has no assigned DOI and does
+                            not claim peer-reviewed status.</p>
+                    </aside>
+                    <p class="small-note">All sources accessed 17 October 2026. Links lead to original reports, papers
+                        or DOI records. Publication dates and fieldwork dates are distinguished in the text.</p>
+                </section>
+            </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <span>&copy; 2026 Rahul Agrawal</span>
+            <div class="links">
+                <a href="index.html">All articles</a>
+                <a href="../index.html">Back to portfolio &rarr;</a>
+            </div>
+        </div>
+    </footer>
+    <script src="scripts/data-quality-ai-value.js"></script>
+</body>
+
+</html>

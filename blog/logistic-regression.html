@@ -301,7 +301,8 @@
                         predicting positive is C<sub>FP</sub>(1 − p); for predicting negative it is C<sub>FN</sub>p.
                         Comparing the two yields t = C<sub>FP</sub>/(C<sub>FP</sub> + C<sub>FN</sub>). This derivation
                         assumes constant costs and no capacity constraints. Real operating rules may require a different
-                        objective.</p>
+                        objective. I work through a cost-based business calculation in <a
+                            href="data-quality-ai-value.html">From Data Quality to AI Value</a>.</p>
                     <p>Tune decision thresholds on validation data or appropriate cross-validation, then lock the choice
                         before testing. Optimising a threshold on the final test set turns that set into development
                         data. The scikit-learn threshold guide explicitly separates probability estimation from the
@@ -454,8 +455,8 @@ print(confusion_matrix(y_test, pred, labels=[0, 1]))</code></pre>
                             N. (2018). <a href="https://jmlr.org/papers/v19/18-188.html">The Implicit Bias of Gradient
                                 Descent on Separable Data</a>. Journal of Machine Learning Research, 19(70), 1–57.</li>
                     </ol>
-                    <a class="btn btn-outline"
-                        href="https://www.linkedin.com/in/agrawalrahul1025/">Discuss this article on LinkedIn ↗</a>
+                    <a class="btn btn-outline" href="https://www.linkedin.com/in/agrawalrahul1025/">Discuss this article
+                        on LinkedIn ↗</a>
                 </section>
             </div>
         </article>
