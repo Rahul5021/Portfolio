@@ -17,7 +17,7 @@ retail business before moving into data.
 - HTML5, CSS3, vanilla JavaScript
 - [Bootstrap 5](https://getbootstrap.com/) for layout components and modal
 - [Devicon](https://devicon.dev/) for skill icons
-- Fraunces, IBM Plex Sans, IBM Plex Mono (Google Fonts) for the ledger-inspired typography
+- Poppins and Roboto (Google Fonts) on the homepage
 - [Web3Forms](https://web3forms.com/) for contact form submission (no backend required),
   with hCaptcha and spam filtering
 - [Font Awesome](https://fontawesome.com/) for supplementary icons
@@ -29,7 +29,7 @@ retail business before moving into data.
 ├── styles/
 │   └── style.css
 ├── scripts/
-│   └── scripts.js
+│   └── script.js
 └── assets/
     ├── favicon.ico
     ├── profile_pic.webp
@@ -58,6 +58,9 @@ redirect are all managed through the same Cloudflare account.
 
 | Project | Stack | Link |
 |---|---|---|
+| Stock Revive | Python, SQLite, Streamlit | [GitHub](https://github.com/Rahul5021/stock-revive) |
+| Footwear Sales EDA | Python, SQL | [GitHub](https://github.com/Rahul5021/footwear-sales-eda) |
+| Stack Overflow Survey Dashboard | Excel | [GitHub](https://github.com/Rahul5021/StackOverflow-Survey-Dashboard) |
 | E-Commerce AI Assistant | Python, Gemini API, RAG (FAISS + MMR), DuckDB, Streamlit | [GitHub](https://github.com/Rahul5021/ecommerce-ai-assistant) |
 | Global Terrorism Trends Analysis | Python, pandas, Power BI, Geospatial Analysis | [GitHub](https://github.com/Rahul5021/global-terrorism-eda) |
 | Crop Recommendation System | Flask, Machine Learning, REST APIs | [GitHub](https://github.com/Rahul5021/crop-recommendation-system) |
