@@ -107,7 +107,7 @@ document.addEventListener('DOMContentLoaded', () => {
         } catch (error) {
             display(errorBox, error.name === 'AbortError'
                 ? 'The request timed out, so delivery could not be confirmed. Please check your connection before trying again.'
-                : 'Your message could not be confirmed as sent. Please try again or email agrawal.rahul.1025@gmail.com.');
+                : 'Your message could not be confirmed as sent. Please try again or email contact@rahulagrawal.com.np.');
         } finally {
             window.clearTimeout(timer);
             // A CAPTCHA response is single-use; obtain a fresh one for another submission.
