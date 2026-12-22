@@ -2,656 +2,364 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="author" content="Rahul Agrawal">
-
-    <meta name="description"
-        content="A technical case study on building, testing, optimising and deploying a custom Python chess engine using React, WebAssembly and Cloudflare.">
-
-    <link rel="canonical" href="https://rahulagrawal.com.np/blog/chess-ai-engine.html">
-
-    <meta property="og:type" content="article">
-    <meta property="og:title" content="From Python to the Browser: Building a Custom Chess AI">
-    <meta property="og:description"
-        content="Chess algorithms, performance experiments, automated testing and browser-based Python execution.">
-    <meta property="og:url" content="https://rahulagrawal.com.np/blog/chess-ai-engine.html">
-    <meta property="og:image" content="https://rahulagrawal.com.np/assets/project_images/chess_web_demo.png">
-
-    <meta name="twitter:card" content="summary_large_image">
-
-    <title>Building a Custom Chess AI | Rahul Agrawal</title>
-
-    <link rel="icon" href="../assets/favicon.ico" type="image/x-icon">
-    <link rel="stylesheet" href="styles/style.css">
-
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "BlogPosting",
-        "headline": "From Python to the Browser: Building a Custom Chess AI",
-        "author": {
-            "@type": "Person",
-            "name": "Rahul Agrawal"
-        },
-        "datePublished": "2026-12-22",
-        "mainEntityOfPage": "https://rahulagrawal.com.np/blog/chess-ai-engine.html",
-        "description": "A technical case study of a custom Python chess engine and its browser-based deployment."
-    }
-    </script>
+    <meta charset="utf-8" />
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <title>Strategic Moves — Engineering a Chess AI | Rahul Agrawal</title>
+    <meta
+        content="From a 2023 BCA chess project to a browser-based Python engine: adversarial search, reproducible benchmarks and WebAssembly."
+        name="description" />
+    <link href="https://rahulagrawal.com.np/blog/chess-ai-engine.html" rel="canonical" />
+    <meta content="Strategic Moves — Engineering a Chess AI" property="og:title" />
+    <meta content="https://rahulagrawal.com.np/assets/project_images/chess_web_demo.png" property="og:image" />
+    <link href="styles/style.css" rel="stylesheet" />
+    <link href="styles/chess-case-study.css" rel="stylesheet" />
+    <script defer="" src="scripts/chess-case-study.js"></script>
 </head>
 
 <body>
-
     <header class="site-header">
-        <div class="wrap">
-            <a class="brand" href="../index.html">Rahul Agrawal</a>
-
-            <nav class="site-nav" aria-label="Main">
-                <a href="../index.html">Portfolio</a>
-                <a href="index.html" aria-current="page">Writing</a>
-            </nav>
+        <div class="wrap"><a class="brand" href="../index.html">Rahul Agrawal</a>
+            <nav class="site-nav"><a href="../index.html">Portfolio</a><a href="index.html">Writing</a></nav>
         </div>
     </header>
-
     <main class="wrap">
-        <article>
-
-            <header class="article-head prose">
-
-                <a href="index.html" class="back">
-                    &larr; All articles
-                </a>
-
-                <p class="kind">
-                    Project case study · Classical AI &amp; Software Engineering
-                </p>
-
-                <h1 class="article-title">
-                    From Python to the Browser: Building a Custom Chess AI
-                </h1>
-
-                <p class="article-subtitle">
-                    How an original desktop chess project evolved into
-                    a browser-based application through algorithm
-                    optimisation, systematic testing and WebAssembly.
-                </p>
-
-                <div class="byline">
-                    <span>
-                        <strong>Rahul Agrawal</strong> · MSc AI &amp; Data Science
-                    </span>
-                    <span>December 2026 · Project case study</span>
-                </div>
-
-            </header>
-
-            <div class="prose">
-
-                <img class="hero-cover" src="../assets/project_images/chess_web_demo.png"
-                    alt="Custom chess AI application running in a web browser" loading="eager">
-
-                <ul class="tags" aria-label="Technologies used">
-                    <li>Python</li>
-                    <li>React</li>
-                    <li>TypeScript</li>
-                    <li>WebAssembly</li>
-                    <li>Algorithms</li>
-                    <li>Cloudflare</li>
-                </ul>
-
-                <p>
-                    <strong>
-                        <a href="https://chess.rahulagrawal.com.np" target="_blank" rel="noopener noreferrer">
-                            Play the live application
-                        </a>
-                    </strong>
-                    &nbsp; | &nbsp;
-                    <a href="https://github.com/Rahul5021/CHESS" target="_blank" rel="noopener noreferrer">
-                        View source code
-                    </a>
-                </p>
-
-                <nav class="contents" aria-labelledby="contents-title">
-                    <h2 id="contents-title">In this article</h2>
-
-                    <ol>
-                        <li><a href="#motivation">Project motivation</a></li>
-                        <li><a href="#correctness">Correctness before optimisation</a></li>
-                        <li><a href="#search">Building the AI opponent</a></li>
-                        <li><a href="#performance">Measuring search performance</a></li>
-                        <li><a href="#architecture">Browser architecture</a></li>
-                        <li><a href="#deployment">Testing and deployment</a></li>
-                        <li><a href="#limitations">Current limitations</a></li>
-                        <li><a href="#lessons">Engineering lessons</a></li>
-                        <li><a href="#future">Future development</a></li>
-                        <li><a href="#references">References and resources</a></li>
-                    </ol>
-                </nav>
-
+        <header class="article-head prose"><a class="back" href="index.html">← All articles</a>
+            <p class="kind">ENGINEERING CASE STUDY / CLASSICAL AI</p>
+            <h1 class="article-title">Strategic Moves: From a University Project to a Browser-Based Chess Engine</h1>
+            <p class="article-subtitle">Adversarial search, experimental performance optimisation and client-side Python
+                execution.</p>
+            <p class="byline"><span><strong>Rahul Agrawal</strong></span><span>December 2026 ·
+                    Project case study</span></p>
+        </header>
+        <div class="prose"><img alt="Deployed chess application showing the board and engine controls"
+                class="hero-cover" src="../assets/project_images/chess_web_demo.png" />
+            <ul class="tags">
+                <li>Python</li>
+                <li>Classical AI</li>
+                <li>React</li>
+                <li>TypeScript</li>
+                <li>WebAssembly</li>
+            </ul>
+            <div class="btns"><a class="btn btn-primary" href="https://chess.rahulagrawal.com.np/">Play the engine
+                    ↗</a><a class="btn btn-outline" href="https://github.com/Rahul5021/CHESS">Explore source ↗</a></div>
+            <div class="cs-metrics">
+                <div><strong>600</strong>Regression tests passed</div>
+                <div><strong>7/7</strong>Perft checks matched</div>
+                <div><strong>75.39%</strong>Fewer nodes in move-ordering experiment</div>
             </div>
-
-            <div class="prose article-body">
-
-                <h2 id="motivation">1. Project motivation</h2>
-
-                <p>
-                    CHESS began as a desktop Python project exploring
-                    game-state management, legal move generation and
-                    adversarial search.
-                </p>
-
-                <p>
-                    Rather than replacing the original engine with
-                    Stockfish, I retained the custom implementation
-                    and developed it into a browser-based application.
-                    This allowed the project to remain an investigation
-                    of chess algorithms as well as a software product.
-                </p>
-
-                <div class="quote-card">
-                    The objective was not to build the world's strongest
-                    chess engine, but to develop a correct, measurable
-                    and accessible implementation.
-                </div>
-
-                <h2 id="correctness">
-                    2. Correctness before optimisation
-                </h2>
-
-                <p>
-                    A chess engine must correctly represent the board,
-                    determine legal moves and preserve game state
-                    throughout recursive search.
-                </p>
-
-                <p>
-                    Before optimising the AI, development focused on
-                    castling rights, en passant, pawn promotion,
-                    position repetition, draw detection and reliable
-                    move reversal.
-                </p>
-
-                <p>
-                    Move generation was validated using perft
-                    (performance test), which recursively counts
-                    legal move sequences to a specified depth.
-                    Matching established reference counts provides
-                    evidence of move-generation correctness for
-                    the tested positions.
-                </p>
-
-                <div class="table-wrap">
-                    <table class="article-table">
-                        <caption>Move-generation validation results</caption>
-
-                        <thead>
-                            <tr>
-                                <th scope="col">Position</th>
-                                <th scope="col">Depth</th>
-                                <th scope="col">Expected</th>
-                                <th scope="col">Actual</th>
-                            </tr>
-                        </thead>
-
-                        <tbody>
-                            <tr>
-                                <td>Starting position</td>
-                                <td>1</td>
-                                <td>20</td>
-                                <td>20</td>
-                            </tr>
-                            <tr>
-                                <td>Starting position</td>
-                                <td>2</td>
-                                <td>400</td>
-                                <td>400</td>
-                            </tr>
-                            <tr>
-                                <td>Starting position</td>
-                                <td>3</td>
-                                <td>8,902</td>
-                                <td>8,902</td>
-                            </tr>
-                            <tr>
-                                <td>Starting position</td>
-                                <td>4</td>
-                                <td>197,281</td>
-                                <td>197,281</td>
-                            </tr>
-                            <tr>
-                                <td>Kiwipete</td>
-                                <td>1</td>
-                                <td>48</td>
-                                <td>48</td>
-                            </tr>
-                            <tr>
-                                <td>Kiwipete</td>
-                                <td>2</td>
-                                <td>2,039</td>
-                                <td>2,039</td>
-                            </tr>
-                            <tr>
-                                <td>Kiwipete</td>
-                                <td>3</td>
-                                <td>97,862</td>
-                                <td>97,862</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-
-                <div class="note">
-                    <strong>Validation outcome:</strong>
-                    All seven perft checks matched their reference
-                    counts, and 600 automated Python tests passed
-                    during release validation. These results do not
-                    constitute proof of correctness for every
-                    possible chess position.
-                </div>
-
-                <h2 id="search">3. Building the AI opponent</h2>
-
-                <p>
-                    The AI uses classical adversarial search rather
-                    than a trained neural network. It explores possible
-                    moves and evaluates positions from the perspective
-                    of competing players.
-                </p>
-
-                <h3>Negamax and alpha-beta pruning</h3>
-
-                <p>
-                    Negamax simplifies minimax by exploiting the
-                    opposing objectives of a two-player zero-sum game.
-                    Alpha-beta pruning avoids exploring branches that
-                    cannot improve the current search decision.
-                </p>
-
-                <h3>Move ordering</h3>
-
-                <p>
-                    MVV-LVA, or Most Valuable Victim–Least Valuable
-                    Aggressor, prioritises promising captures.
-                    Searching stronger candidates earlier can
-                    increase the effectiveness of alpha-beta pruning.
-                </p>
-
-                <h3>Principal Variation Search</h3>
-
-                <p>
-                    PVS searches the first ordered move using a full
-                    search window and subsequent candidates using
-                    narrower windows. A full-window re-search is
-                    performed when necessary.
-                </p>
-
-                <h3>Zobrist hashing and transposition tables</h3>
-
-                <p>
-                    Zobrist hashing represents positions using
-                    deterministic pseudo-random keys combined through
-                    XOR operations.
-                </p>
-
-                <p>
-                    The transposition table stores previously
-                    calculated search information. The implementation
-                    uses conservative search keys that account for
-                    position identity and draw-related game history.
-                    This reduces unsafe reuse of cached evaluations
-                    across positions with different histories.
-                </p>
-
-                <h3>Iterative deepening</h3>
-
-                <p>
-                    The engine searches progressively deeper levels.
-                    When a time budget is reached, it can return the
-                    result of the last completed iteration, or a legal
-                    fallback move if no iteration has completed.
-                </p>
-
-                <p>
-                    This makes search duration configurable without
-                    assuming that every device has the same
-                    computational performance.
-                </p>
-
-                <h2 id="performance">
-                    4. Measuring search performance
-                </h2>
-
-                <p>
-                    Algorithmic improvements were evaluated through
-                    comparative experiments rather than assumed to
-                    be faster simply because they were more advanced.
-                </p>
-
-                <p>
-                    The PVS experiment compared two search
-                    implementations at depth three across ten
-                    benchmark positions, using three measured
-                    repetitions per algorithm per position.
-                    Execution order was alternated and median
-                    timings were recorded.
-                </p>
-
-                <div class="table-wrap">
-                    <table class="article-table">
-                        <caption>
-                            Negamax versus PVS benchmark results
-                        </caption>
-
-                        <thead>
-                            <tr>
-                                <th scope="col">Metric</th>
-                                <th scope="col">Negamax</th>
-                                <th scope="col">PVS</th>
-                            </tr>
-                        </thead>
-
-                        <tbody>
-                            <tr>
-                                <td>Search nodes</td>
-                                <td>7,122</td>
-                                <td>6,939</td>
-                            </tr>
-                            <tr>
-                                <td>Sum of median execution times</td>
-                                <td>1.2307 s</td>
-                                <td>1.1041 s</td>
-                            </tr>
-                            <tr>
-                                <td>Matching evaluation scores</td>
-                                <td colspan="2">10/10 positions</td>
-                            </tr>
-                            <tr>
-                                <td>Matching selected moves</td>
-                                <td colspan="2">10/10 positions</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-
-                <p>
-                    PVS achieved a 2.57% aggregate reduction in
-                    searched nodes and a measured aggregate
-                    speedup of approximately 1.11 times.
-                </p>
-
-                <p>
-                    However, PVS increased node counts in seven
-                    of the ten individual positions. The aggregate
-                    improvement was therefore not a universal
-                    improvement across the benchmark suite.
-                </p>
-
-                <div class="note">
-                    <strong>Experimental limitation:</strong>
-                    The benchmark uses a small set of positions
-                    and a shallow search depth. These measurements
-                    do not establish a general performance guarantee
-                    or an improvement in playing strength.
-                </div>
-
-                <p>
-                    <a href="https://github.com/Rahul5021/CHESS/blob/main/docs/benchmarks/pvs.md" target="_blank"
-                        rel="noopener noreferrer">
-                        Read the complete benchmark methodology and results
-                    </a>.
-                </p>
-
-                <h2 id="architecture">5. Browser architecture</h2>
-
-                <p>
-                    The original desktop interface was replaced with
-                    React and TypeScript while retaining the Python
-                    engine.
-                </p>
-
-                <p>
-                    Pyodide provides a Python runtime compiled to
-                    WebAssembly, allowing the engine to execute
-                    inside the browser. A Web Worker isolates AI
-                    computation from the main interface thread.
-                </p>
-
-                <div class="architecture" role="group" aria-label="Chess application architecture">
-
-                    <div class="centerbox">
-                        <strong>React and TypeScript</strong>
-                        <div class="route-desc">
-                            Chessboard, game controls and engine statistics
-                        </div>
-                    </div>
-
-                    <div class="connector">↕</div>
-
-                    <div class="centerbox">
-                        <strong>Web Worker</strong>
-                        <div class="route-desc">
-                            Message-based background computation
-                        </div>
-                    </div>
-
-                    <div class="connector">↕</div>
-
-                    <div class="centerbox">
-                        <strong>Pyodide and WebAssembly</strong>
-                        <div class="route-desc">
-                            Python runtime inside the browser
-                        </div>
-                    </div>
-
-                    <div class="connector">↕</div>
-
-                    <div class="centerbox">
-                        <strong>Python Browser Bridge</strong>
-                        <div class="route-desc">
-                            JSON game state and search results
-                        </div>
-                    </div>
-
-                    <div class="connector">↕</div>
-
-                    <div class="routes">
-                        <div class="pathbox">
-                            <div class="route-title">Chess Engine</div>
-                            <div class="route-desc">
-                                Legal moves, board state and position history
-                            </div>
-                        </div>
-
-                        <div class="pathbox">
-                            <div class="route-title">AI Search</div>
-                            <div class="route-desc">
-                                PVS, evaluation and transposition tables
-                            </div>
-                        </div>
-                    </div>
-
-                    <p class="note-line">
-                        Conceptual overview of the implemented architecture
-                    </p>
-
-                </div>
-
-                <p>
-                    The browser interface communicates with the
-                    engine through structured messages. Python
-                    remains responsible for move validation and
-                    AI decisions, while React renders the board
-                    and manages user interaction.
-                </p>
-
-                <h2 id="deployment">6. Testing and deployment</h2>
-
-                <p>
-                    GitHub Actions validates Python regression tests,
-                    perft benchmark execution, frontend compilation,
-                    production builds and Cloudflare deployment
-                    configuration.
-                </p>
-
-                <p>
-                    The application is deployed using Cloudflare
-                    Workers with static assets. Because chess
-                    computation happens on the user's device,
-                    a dedicated chess-computation server is
-                    unnecessary.
-                </p>
-
-                <p>
-                    This architecture was selected to minimise
-                    infrastructure requirements and hosting costs.
-                    Its trade-offs include initial runtime download
-                    size and device-dependent search performance.
-                </p>
-
-                <h2 id="limitations">7. Current limitations</h2>
-
-                <ul>
-                    <li>
-                        AI difficulty presets have not been calibrated
-                        against established Elo ratings.
-                    </li>
-                    <li>
-                        Search benchmarks cover a limited set of
-                        positions and depths.
-                    </li>
-                    <li>
-                        Search performance varies across devices.
-                    </li>
-                    <li>
-                        Mobile interaction supports tap-to-move,
-                        but not touch dragging.
-                    </li>
-                    <li>
-                        Full FIDE draw-claim workflows are not implemented.
-                    </li>
-                    <li>
-                        The initial Python runtime is loaded from a CDN.
-                    </li>
-                    <li>
-                        Online multiplayer and persistent game
-                        storage are not implemented.
-                    </li>
-                </ul>
-
-                <h2 id="lessons">8. Engineering lessons</h2>
-
-                <p>
-                    The project illustrates why correctness,
-                    computational efficiency and usability must
-                    be evaluated separately.
-                </p>
-
-                <p>
-                    An optimisation that reduces aggregate search
-                    effort may still perform worse in particular
-                    positions. Similarly, a successful production
-                    build does not establish complete gameplay
-                    correctness.
-                </p>
-
-                <p>
-                    Development involved AI-assisted programming,
-                    iterative debugging, automated tests and
-                    comparative benchmarking. The resulting code
-                    and experiments provide a basis for further
-                    independent study of the underlying algorithms.
-                </p>
-
-                <div class="quote-card">
-                    A useful engineering result is not simply a
-                    working application. It is an implementation
-                    whose behaviour, measurements and limitations
-                    can be examined.
-                </div>
-
-                <h2 id="future">9. Future development</h2>
-
-                <ul>
-                    <li>Quiescence search and improved evaluation</li>
-                    <li>Opening book integration</li>
-                    <li>Larger tactical benchmark suites</li>
-                    <li>Playing-strength evaluation</li>
-                    <li>Memory and search performance profiling</li>
-                    <li>PGN import and export</li>
-                    <li>Online multiplayer</li>
-                </ul>
-
-                <h2 id="references">10. References and resources</h2>
-
+            <nav aria-label="Article contents" class="contents">
+                <h2>In this article</h2>
                 <ol>
-                    <li>
-                        <a href="https://www.chessprogramming.org/Perft">
-                            Chess Programming Wiki — Perft
-                        </a>
-                    </li>
-                    <li>
-                        <a href="https://www.chessprogramming.org/Alpha-Beta">
-                            Chess Programming Wiki — Alpha-Beta
-                        </a>
-                    </li>
-                    <li>
-                        <a href="https://www.chessprogramming.org/Principal_Variation_Search">
-                            Chess Programming Wiki — Principal Variation Search
-                        </a>
-                    </li>
-                    <li>
-                        <a href="https://www.chessprogramming.org/Zobrist_Hashing">
-                            Chess Programming Wiki — Zobrist Hashing
-                        </a>
-                    </li>
-                    <li>
-                        <a href="https://www.chessprogramming.org/Transposition_Table">
-                            Chess Programming Wiki — Transposition Table
-                        </a>
-                    </li>
-                    <li>
-                        <a href="https://pyodide.org/">
-                            Pyodide — Python in the browser
-                        </a>
-                    </li>
-                    <li>
-                        <a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API">
-                            MDN — Web Workers API
-                        </a>
-                    </li>
-                    <li>
-                        <a href="https://github.com/Rahul5021/CHESS">
-                            CHESS — Source code and project documentation
-                        </a>
-                    </li>
+                    <li><a href="#origins">Origins</a></li>
+                    <li><a href="#correctness">Correctness</a></li>
+                    <li><a href="#search">Search</a></li>
+                    <li><a href="#memory">Search memory</a></li>
+                    <li><a href="#results">Experiments</a></li>
+                    <li><a href="#browser">Browser architecture</a></li>
+                    <li><a href="#limits">Limitations</a></li>
+                    <li><a href="#references">References</a></li>
                 </ol>
-
-                <div class="note">
-                    <strong>Project resources</strong>
-                    <p>
-                        <a href="https://chess.rahulagrawal.com.np">
-                            Play CHESS online
-                        </a>
-                        ·
-                        <a href="https://github.com/Rahul5021/CHESS">
-                            Explore the GitHub repository
-                        </a>
-                    </p>
+            </nav>
+        </div>
+        <article class="prose article-body">
+            <section id="origins">
+                <p class="section-label">01 / ORIGINS</p>
+                <h2>A project worth revisiting</h2>
+                <p>Strategic Moves began in June 2023 as a sixth-semester Bachelor of Computer Applications project at
+                    Tribhuvan University. The original desktop design separated Pygame presentation, chess rules and an
+                    AI opponent. Its proposal explored Negamax, alpha-beta pruning, evaluation and other search
+                    approaches. The redevelopment retained the custom Python engine rather than substituting an external
+                    engine such as Stockfish.</p>
+                <p>The central question became whether established search techniques could reduce computational effort
+                    while preserving tested decisions and supporting interactive browser gameplay. This is an
+                    engineering case study, not a claim of a novel chess algorithm or peer-reviewed research. Shannon's
+                    early formulation of computer chess established the distinction between exhaustive search and
+                    selective examination of promising positions [<a href="#r1">1</a>]. That distinction remains central
+                    to this project.</p>
+                <div class="cs-compare">
+                    <div><b>2023 · Desktop</b><span>Pygame interface</span><span>Python rules engine</span><span>Negamax
+                            / heuristic evaluation</span></div>
+                    <div><b>2026 · Browser</b><span>React + TypeScript</span><span>Worker + Pyodide</span><span>PVS /
+                            draw-aware cache / deadlines</span></div>
                 </div>
-
-            </div>
-
+            </section>
+            <section id="correctness">
+                <p class="section-label">02 / CORRECTNESS</p>
+                <h2>Search is only as reliable as its state</h2>
+                <p>The engine represents the board as an 8 × 8 array of piece identifiers. A position also contains side
+                    to move, castling rights and en passant availability. Halfmove counters and repetition history
+                    affect draw adjudication. Recursive search mutates this state using make_move and reverses it using
+                    undo_move; restoring only the board would be insufficient.</p>
+                <p>Redevelopment corrected castling-right restoration, added four promotion choices and introduced
+                    direct attack detection. En passant required special care: removing the captured pawn can expose a
+                    line attack on the moving side's king. The implementation temporarily changes the affected squares,
+                    checks king safety and restores the board.</p>
+                <p>Perft recursively counts legal move sequences, independently of the evaluation function. The
+                    recurrence is P(s,0) = 1 and P(s,d) = Σ P(T(s,a),d−1), over legal actions a. Matching reference
+                    counts is evidence for the tested positions, not proof of complete rule correctness.</p>
+                <div class="table-wrap">
+                    <table class="article-table">
+                        <caption>Release move-generation validation</caption>
+                        <thead>
+                            <tr>
+                                <th>Position</th>
+                                <th>Depth</th>
+                                <th>Expected = actual</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Starting</td>
+                                <td>1 / 2 / 3 / 4</td>
+                                <td>20 / 400 / 8,902 / 197,281</td>
+                            </tr>
+                            <tr>
+                                <td>Kiwipete</td>
+                                <td>1 / 2 / 3</td>
+                                <td>48 / 2,039 / 97,862</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>Release validation also recorded 600 passing Python tests. The suite covers search equivalence,
+                    special moves and state restoration among other behaviours. A successful test suite cannot establish
+                    correctness outside its coverage.</p>
+            </section>
+            <section id="search">
+                <p class="section-label">03 / ADVERSARIAL SEARCH</p>
+                <h2>Reducing the tree without changing the decision</h2>
+                <p>Negamax exploits the zero-sum structure of chess: the value of a move is the negative of the
+                    opponent's best response. At a fixed depth, nonterminal leaves use a heuristic evaluation; terminal
+                    positions use explicit mate or draw scores. The evaluation combines material, piece-square tables,
+                    pawn structure and a check term in integer centipawns. It is not a calibrated probability of
+                    winning.</p>
+                <div class="cs-equation">V(s,d) = max<sub>a ∈ A(s)</sub> [−V(T(s,a),d−1)]</div>
+                <p>Alpha-beta pruning maintains bounds on useful search values. Knuth and Moore analysed its correctness
+                    and complexity [<a href="#r2">2</a>]. With ideal ordering, a uniform tree can require roughly
+                    O(b<sup>d/2</sup>) leaf evaluations rather than O(b<sup>d</sup>); poor ordering can erase much of
+                    that advantage.</p>
+                <figure class="exercise cs-demo">
+                    <figcaption>Interactive example · alpha-beta pruning</figcaption>
+                    <div class="cs-tree">
+                        <div class="cs-node">MAX = 3</div>
+                        <div class="cs-branches">
+                            <div>
+                                <div class="cs-node">MIN = 3</div>
+                                <div class="cs-leaves"><span>3</span><span>5</span></div>
+                            </div>
+                            <div>
+                                <div class="cs-node" id="cs-min">MIN ≤ 2</div>
+                                <div class="cs-leaves"><span>2</span><span class="cs-pruned" id="cs-leaf">?</span></div>
+                            </div>
+                        </div>
+                    </div><button aria-pressed="true" class="btn btn-primary" id="cs-toggle" type="button">Show
+                        exhaustive minimax</button>
+                    <p aria-live="polite" id="cs-explain">Three leaves evaluated. Once the right MIN node encounters 2,
+                        it cannot improve the root's existing value of 3.</p><small>Illustrative tree, not measured
+                        chess data.</small>
+                </figure>
+                <p>MVV-LVA orders captures by victim and attacker value, with promotion prioritisation. It changes
+                    traversal order, not the legal action set. Principal Variation Search (PVS) then searches the first
+                    ordered move with a full window and later moves with a narrow window, re-searching when necessary.
+                    This follows the tradition of selective-window search described in the game-tree literature [<a
+                        href="#r3">3</a>, <a href="#r4">4</a>].</p>
+                <details>
+                    <summary>Technical detail: integer null windows</summary>
+                    <p>With integer scores, a window (α, α+1) tests whether a candidate exceeds α. In Negamax
+                        coordinates the child receives (−α−1, −α). A result strictly between α and β requires a
+                        full-window re-search. The reference Negamax implementation is retained for comparative
+                        validation.</p>
+                </details>
+            </section>
+            <section id="memory">
+                <p class="section-label">04 / SEARCH MEMORY</p>
+                <h2>Identity, caching and interruption</h2>
+                <p>Zobrist hashing combines pseudo-random piece-square keys using XOR [<a href="#r5">5</a>]. The engine
+                    additionally hashes side to move, castling rights and legal en passant availability. Incremental
+                    updates avoid recomputing every piece key after each move; undo restores the previous hash.</p>
+                <div class="cs-equation">H′ = H ⊕ k<sub>old</sub> ⊕ k<sub>new</sub> ⊕ Δ<sub>state</sub></div>
+                <p>A transposition table stores a score, search depth, bound type and preferred move. An EXACT entry
+                    represents a resolved value; LOWER and UPPER entries constrain it. Reuse is conditional on the
+                    search window and depth. Cached moves can also improve ordering. Research on fixed-depth minimax
+                    algorithms highlights the importance of memory and narrow-window search [<a href="#r6">6</a>].</p>
+                <p>The implementation deliberately uses a conservative composite key containing the hash, exact position
+                    identity, halfmove clock and repetition counts. This guards against hash collisions and
+                    inappropriate reuse across different draw histories, but reduces cache hits and adds memory
+                    overhead. Cached score reuse is restricted to equal depth.</p>
+                <p>Iterative deepening searches depths 1, 2, 3 and onward, retaining the last completed result. The
+                    general depth-first iterative-deepening strategy has a long research history [<a href="#r7">7</a>].
+                    Here, a cooperative deadline interrupts recursion; finally blocks restore game state. If no
+                    iteration completes, a legal fallback is returned. This is not a hard real-time guarantee.</p>
+            </section>
+            <section id="results">
+                <p class="section-label">05 / EXPERIMENTS</p>
+                <h2>What actually improved?</h2>
+                <p>Each comparison changes a specific search configuration. The experiments used native Python, fixed
+                    depths, three measured repetitions per configuration and alternating execution order. Reported
+                    aggregate times are sums of per-position medians. The move-ordering suite contains six positions;
+                    subsequent suites contain ten. These are separate experiments, not a single cumulative speedup.</p>
+                <div class="table-wrap">
+                    <table class="article-table">
+                        <caption>Recorded search experiments</caption>
+                        <thead>
+                            <tr>
+                                <th>Change</th>
+                                <th>Depth</th>
+                                <th>Nodes before → after</th>
+                                <th>Time ratio</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>MVV-LVA</td>
+                                <td>3</td>
+                                <td>20,959 → 5,158</td>
+                                <td>7.34×</td>
+                            </tr>
+                            <tr>
+                                <td>PVS</td>
+                                <td>3</td>
+                                <td>7,122 → 6,939</td>
+                                <td>1.11×</td>
+                            </tr>
+                            <tr>
+                                <td>Transposition table</td>
+                                <td>3</td>
+                                <td>6,939 → 6,692</td>
+                                <td>1.11×</td>
+                            </tr>
+                            <tr>
+                                <td>Transposition table</td>
+                                <td>4</td>
+                                <td>24,820 → 21,014</td>
+                                <td>1.27×</td>
+                            </tr>
+                            <tr>
+                                <td>Iterative deepening</td>
+                                <td>4</td>
+                                <td>21,014 → 25,812</td>
+                                <td>0.80×</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <figure class="cs-chart">
+                    <figcaption>Search effort relative to each experiment's baseline (100%)</figcaption>
+                    <div class="cs-axis">0% <span>100% baseline</span> 125%</div>
+                    <div class="cs-bar"><label>MVV-LVA · d3</label>
+                        <div><i style="width:19.69%"></i></div><b>24.61%</b>
+                    </div>
+                    <div class="cs-bar"><label>PVS · d3</label>
+                        <div><i style="width:77.94%"></i></div><b>97.43%</b>
+                    </div>
+                    <div class="cs-bar"><label>TT · d4</label>
+                        <div><i style="width:67.74%"></i></div><b>84.67%</b>
+                    </div>
+                    <div class="cs-bar"><label>Iterative · d4</label>
+                        <div><i class="cs-over" style="width:98.26%"></i></div><b>122.83%</b>
+                    </div>
+                </figure>
+                <p><strong>Move ordering:</strong> the 75.39% aggregate reduction was dominated by Kiwipete, where nodes
+                    fell from 17,374 to 2,438. Both mate-in-one cases retained 400 nodes. The result supports ordering
+                    in tactical positions, not a universal sevenfold improvement.</p>
+                <p><strong>PVS and caching:</strong> PVS increased node counts in seven of ten positions despite a small
+                    aggregate improvement. The depth-four transposition table reduced nodes by 15.33%; all twenty tested
+                    position-depth cases retained scores and selected moves. The conservative key's memory cost remains
+                    unmeasured.</p>
+                <p><strong>Time control:</strong> iterative deepening increased depth-four effort by 22.83%, but enabled
+                    interruptible search. Across 96 native searches using budgets from zero to 2,000 ms, all returned
+                    legal moves and preserved tracked state. Median deadline overrun was 0.738 ms; maximum was 11.218
+                    ms. Fourteen searches used a fallback. Interrupted-iteration nodes are excluded from
+                    completed-search statistics.</p>
+                <details>
+                    <summary>Reproduce the experiments</summary>
+                    <p>Clone the <a href="https://github.com/Rahul5021/CHESS">repository</a> and consult the recorded
+                        configurations and scripts: <a
+                            href="https://github.com/Rahul5021/CHESS/blob/main/docs/benchmarks/mmv_lva.md">move
+                            ordering</a>, <a
+                            href="https://github.com/Rahul5021/CHESS/blob/main/docs/benchmarks/pvs.md">PVS</a>, <a
+                            href="https://github.com/Rahul5021/CHESS/blob/main/docs/benchmarks/TRANSPOSITION_TABLE.MD">transposition
+                            tables</a>, <a
+                            href="https://github.com/Rahul5021/CHESS/blob/main/docs/benchmarks/iterative_deepening.md">iterative
+                            deepening</a>.</p>
+                    <pre class="code-panel">python -m pytest -q
+python benchmark_engine.py
+python benchmark_positions.py
+python benchmark_move_ordering.py</pre>
+                </details>
+            </section>
+            <section id="browser">
+                <p class="section-label">06 / DEPLOYMENT</p>
+                <h2>Moving Python into the browser</h2>
+                <p>Rather than provision a chess-computation server, the redevelopment uses Pyodide, a Python runtime
+                    compiled to WebAssembly [<a href="#r8">8</a>]. React renders the interface while a Web Worker runs
+                    the Python engine away from the main UI thread. A JSON bridge exposes game state, legal moves and
+                    search statistics. This preserves the Python implementation and shifts computation to the player's
+                    device.</p>
+                <figure class="cs-flow">
+                    <figcaption>Runtime architecture</figcaption>
+                    <div>React / TypeScript <small>Board, controls, evaluation display</small></div><span>↕ structured
+                        messages</span>
+                    <div>Web Worker <small>Pyodide / WebAssembly</small></div><span>↕ JSON bridge</span>
+                    <div>Python engine <small>Rules · PVS · cache · deadlines</small></div>
+                </figure>
+                <p>GitHub Actions runs regression tests, perft scripts, frontend compilation and a deployment dry run.
+                    Cloudflare Workers serves the static application at a dedicated subdomain. Client-side computation
+                    reduces server infrastructure requirements but introduces runtime download overhead and
+                    device-dependent latency.</p>
+            </section>
+            <section id="limits">
+                <p class="section-label">07 / REFLECTION</p>
+                <h2>What the evidence does not establish</h2>
+                <p>Shallow searches and small, selected position suites cannot establish playing strength or Elo. The
+                    heuristic evaluation remains susceptible to the horizon effect; quiescence search and larger
+                    tactical suites are natural extensions. Native Python timings cannot establish equivalent browser
+                    performance. Cache memory, cross-device latency and broader rule coverage deserve further
+                    investigation. Full draw-claim workflows and online multiplayer remain outside the current
+                    implementation.</p>
+                <p>The redevelopment used AI-assisted programming alongside iterative debugging, automated tests and
+                    comparative benchmarks. The most useful next research step is a controlled native-versus-WebAssembly
+                    experiment across devices, reporting startup latency, completed depth, node throughput and deadline
+                    overruns. The project is a foundation for further independent investigation, not evidence of
+                    algorithmic novelty.</p>
+            </section>
+            <section id="references">
+                <p class="section-label">08 / SOURCES</p>
+                <h2>Research and technical references</h2>
+                <ol class="reference-list">
+                    <li id="r1">Shannon, C. E. (1950). Programming a computer for playing chess. <i>Philosophical
+                            Magazine, 41</i>, 256–275. <a href="https://doi.org/10.1080/14786445008521796">DOI</a>.</li>
+                    <li id="r2">Knuth, D. E., &amp; Moore, R. W. (1975). An analysis of alpha-beta pruning.
+                        <i>Artificial Intelligence, 6</i>, 293–326. <a
+                            href="https://doi.org/10.1016/0004-3702(75)90019-3">DOI</a>.</li>
+                    <li id="r3">Pearl, J. (1980). SCOUT: A simple game-searching algorithm with proven optimal
+                        properties. <i>Proceedings of AAAI-80</i>. <a
+                            href="https://cdn.aaai.org/AAAI/1980/AAAI80-041.pdf">Paper</a>.</li>
+                    <li id="r4">Campbell, M. S., &amp; Marsland, T. A. (1983). A comparison of minimax tree search
+                        algorithms. <i>Artificial Intelligence, 20</i>, 347–367. <a
+                            href="https://doi.org/10.1016/0004-3702(83)90001-2">DOI</a>.</li>
+                    <li id="r5">Zobrist, A. L. (1970). A new hashing method with application for game playing. Technical
+                        Report 88, University of Wisconsin. <a
+                            href="https://research.cs.wisc.edu/techreports/1970/TR88.pdf">Report</a>.</li>
+                    <li id="r6">Plaat, A., Schaeffer, J., Pijls, W., &amp; de Bruin, A. (1996). Best-first fixed-depth
+                        minimax algorithms. <i>Artificial Intelligence, 87</i>, 255–293. <a
+                            href="https://doi.org/10.1016/0004-3702(95)00126-3">DOI</a>.</li>
+                    <li id="r7">Korf, R. E. (1985). Depth-first iterative-deepening: An optimal admissible tree search.
+                        <i>Artificial Intelligence, 27</i>, 97–109. <a
+                            href="https://doi.org/10.1016/0004-3702(85)90084-0">DOI</a>.</li>
+                    <li id="r8">Pyodide project. <a href="https://pyodide.org/">Technical documentation</a>.</li>
+                </ol>
+                <p class="small-note">Project evidence: 2023 undergraduate proposal and 2026 repository benchmark
+                    records. Historical documents are not republished here. Third-party chess asset attribution remains
+                    under review.</p>
+            </section>
         </article>
     </main>
-
     <footer class="site-footer">
-        <div class="wrap">
-            <p>&copy; 2026 Rahul Agrawal</p>
-            <a href="../index.html">Back to portfolio</a>
+        <div class="wrap"><a href="../index.html">Back to portfolio</a>
+            <p>© 2026 Rahul Agrawal</p>
         </div>
     </footer>
-
 </body>
 
 </html>
